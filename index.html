@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Postfix++ Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-icon">PF</div>
+            <div class="brand-text">
+                <div class="brand-title">Postfix++ Workbench</div>
+                <div class="brand-subtitle">Stack calculator with Symbol Table (A–Z) and Stack limit = 5</div>
+            </div>
+        </div>
+        <div class="header-badge">ADS2 Coursework</div>
+    </header>
+
+    <main class="app-main">
+
+        <section class="top-panel">
+            <div class="input-label">
+                Enter a Postfix++ expression
+                <span class="hint">
+                    Examples:
+                    <code>3 4 5 + *</code>,
+                    <code>A 2 =</code>,
+                    <code>90 SIN</code>,
+                    <code>10 3 %</code>,
+                    <code>2 3 ^</code>,
+                    <code>-5 ABS</code>,
+                    <code>100 LOG</code>
+                </span>
+            </div>
+
+            <div class="input-row">
+                <input id="exprInput" type="text" placeholder="Type here and press Enter or Run…">
+                <button id="runBtn">Run</button>
+            </div>
+
+            <!-- Controls Row -->
+            <div class="controls-row">
+                <div class="control-group">
+                    <div class="control-label">Trig Mode</div>
+                    <div class="segmented" role="group" aria-label="Trig Mode">
+                        <button id="modeDegBtn" class="seg-btn active" type="button">Degrees</button>
+                        <button id="modeRadBtn" class="seg-btn" type="button">Radians</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-label">Rounding</div>
+                    <select id="roundingSelect" class="select">
+                        <option value="full">Full precision</option>
+                        <option value="0">0 decimals</option>
+                        <option value="1">1 decimal</option>
+                        <option value="2" selected>2 decimals</option>
+                        <option value="3">3 decimals</option>
+                        <option value="4">4 decimals</option>
+                        <option value="5">5 decimals</option>
+                        <option value="6">6 decimals</option>
+                    </select>
+                </div>
+
+                <div class="control-group control-right">
+                    <div class="control-label">Help</div>
+                    <button id="toggleHelpBtn" class="soft-btn" type="button">Show operators</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-grid">
+
+            <section class="card card-output">
+                <div class="card-header">
+                    <h2>Evaluation Log</h2>
+                    <span class="chip">Interpreter output</span>
+                </div>
+                <div id="output" class="output-log"></div>
+
+                <div class="examples">
+                    <div class="examples-title">Quick insert:</div>
+                    <div class="example-btns">
+                        <button data-example="3 4 5 + *">3 4 5 + *</button>
+                        <button data-example="A 2 =">A 2 =</button>
+                        <button data-example="90 SIN">90 SIN</button>
+                        <button data-example="10 3 %">10 3 %</button>
+                        <button data-example="2 3 ^">2 3 ^</button>
+                        <button data-example="-5 ABS">-5 ABS</button>
+                        <button data-example="100 LOG">100 LOG</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="side-column">
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Stack</h2>
+                        <span class="chip chip-soft">5 slots</span>
+                    </div>
+                    <ul id="stackView" class="stack-list"></ul>
+                </section>
+
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Symbol Table</h2>
+                        <span class="chip chip-soft">A–Z</span>
+                    </div>
+                    <table id="symbolTable" class="symbol-table">
+                        <thead>
+                        <tr><th>Var</th><th>Value</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </section>
+
+                <!--Operator Help Panel -->
+                <section id="helpPanel" class="card help-panel hidden">
+                    <div class="card-header">
+                        <h2>Operators</h2>
+                        <span class="chip chip-soft">Cheat sheet</span>
+                    </div>
+                    <div id="helpContent" class="help-content"></div>
+                    <div class="help-footnote">
+                        <strong>Note:</strong> <code>LOG</code> is base-10. Trig uses selected mode (Degrees/Radians).
+                    </div>
+                </section>
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer class="app-footer">
+        <span>Postfix++ interpreter: stack limit (5), symbol table (INSERT / SEARCH / DELETE), extensible operator sets.</span>
+    </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
